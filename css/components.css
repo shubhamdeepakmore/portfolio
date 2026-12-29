@@ -68,7 +68,6 @@
 .bc-back { background: #3D4A35; transform: rotateY(180deg); box-shadow: 0 24px 64px rgba(47,47,47,0.2); padding: 40px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
 .bc-name { font-family: var(--f-display); font-size: 42px; font-weight: 500; color: #2F2F2F; letter-spacing: -0.02em; line-height: 1; }
 .bc-role { font-family: var(--f-body); font-size: 16px; color: #3D4A35; margin-top: 8px; font-weight: 500; }
-.bc-spec { font-family: var(--f-body); font-size: 14px; color: #6B7B5E; font-style: italic; margin-top: 4px; }
 .bc-divider { width: 32px; height: 1.5px; background: #A8BBA2; margin: 28px auto; }
 .bc-contact { display: flex; flex-direction: column; gap: 5px; align-items: center; }
 .bc-contact a { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: #6B7B5E; text-decoration: none; transition: color .15s; }
