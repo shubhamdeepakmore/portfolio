@@ -64,15 +64,17 @@
 @media (max-width: 600px) { .bc-card { aspect-ratio: auto; min-height: 320px; } .bc-face { position: relative; min-height: 320px; } .bc-face.bc-back { position: absolute; inset: 0; } }
 .bc-card.flipped { transform: rotateY(180deg); }
 .bc-face { position: absolute; inset: 0; border-radius: 16px; backface-visibility: hidden; -webkit-backface-visibility: hidden; overflow: hidden; }
-.bc-front { background: #F5F5F2; box-shadow: 0 24px 64px rgba(47,47,47,0.2), 0 4px 16px rgba(47,47,47,0.1); padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
-.bc-back { background: #3D4A35; transform: rotateY(180deg); box-shadow: 0 24px 64px rgba(47,47,47,0.2); padding: 40px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
-.bc-name { font-family: var(--f-display); font-size: 42px; font-weight: 500; color: #2F2F2F; letter-spacing: -0.02em; line-height: 1; }
-.bc-role { font-family: var(--f-body); font-size: 16px; color: #3D4A35; margin-top: 8px; font-weight: 500; }
+/* Wavy olive background shared by both faces; the plain olive shows while the file loads */
+.bc-front, .bc-back { background: #3D4A35 url("../business-card-waves.svg") center / cover no-repeat; }
+.bc-front { box-shadow: 0 24px 64px rgba(47,47,47,0.2), 0 4px 16px rgba(47,47,47,0.1); padding: 40px 48px; display: flex; flex-direction: column; justify-content: space-between; align-items: center; text-align: center; }
+.bc-back { transform: rotateY(180deg); box-shadow: 0 24px 64px rgba(47,47,47,0.2); padding: 40px 48px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center; }
+.bc-name { font-family: var(--f-display); font-size: 42px; font-weight: 500; color: #F5F5F2; letter-spacing: -0.02em; line-height: 1; }
+.bc-role { font-family: var(--f-body); font-size: 16px; color: #F5F5F2; margin-top: 8px; font-weight: 500; }
 .bc-divider { width: 32px; height: 1.5px; background: #A8BBA2; margin: 28px auto; }
 .bc-contact { display: flex; flex-direction: column; gap: 5px; align-items: center; }
 .bc-contact a { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.08em; color: #6B7B5E; text-decoration: none; transition: color .15s; }
 .bc-contact a:hover { color: #3D4A35; }
-.bc-flip-hint { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: #A8BBA2; text-align: right; }
+.bc-flip-hint { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.15em; text-transform: uppercase; color: #DAD7CD; text-align: right; }
 .bc-back-name { font-family: var(--f-display); font-size: 22px; font-weight: 400; color: #F5F5F2; letter-spacing: -0.01em; }
 .bc-back-url { font-family: var(--f-mono); font-size: 9px; letter-spacing: 0.12em; color: rgba(245,245,242,0.5); text-transform: lowercase; }
 .bc-qr { width: 110px; height: 110px; }
@@ -83,7 +85,7 @@
 .bc-float { position: fixed; bottom: 32px; right: 32px; z-index: 200; width: 52px; height: 52px; border-radius: 50%; background: #3D4A35; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; box-shadow: 0 4px 20px rgba(61,74,53,0.4); transition: transform .2s, box-shadow .2s; color: #F5F5F2; }
 .bc-float:hover { transform: translateY(-2px); box-shadow: 0 8px 28px rgba(61,74,53,0.45); }
 @media (max-width: 600px) { .bc-float { bottom: 20px; right: 20px; width: 46px; height: 46px; } }
-.bc-tagline { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #6B7B5E; }
+.bc-tagline { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.12em; text-transform: uppercase; color: #DAD7CD; }
 .bc-back-links { display: flex; gap: 32px; align-items: center; justify-content: center; }
 .bc-back-icon { color: rgba(245,245,242,0.7); transition: color .2s; display: flex; align-items: center; justify-content: center; }
 .bc-back-icon:hover { color: #F5F5F2; }
