@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Is It Delayed? Define "Delayed". — Shubham More</title>
+<meta name="description" content="How a commute widget turned into a small lesson in requirements.">
+<link rel="canonical" href="https://shubhamdmore.netlify.app/article-define-delayed.html">
+<meta name="theme-color" content="#3D4A35">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/svg+xml" href="/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="manifest" href="/site.webmanifest">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Shubham More">
+<meta property="og:title" content="Is It Delayed? Define &quot;Delayed&quot;.">
+<meta property="og:description" content="How a commute widget turned into a small lesson in requirements.">
+<meta property="og:url" content="https://shubhamdmore.netlify.app/article-define-delayed.html">
+<meta property="og:image" content="https://shubhamdmore.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Shubham More — Bringing structure to the beautifully unstructured.">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Is It Delayed? Define &quot;Delayed&quot;.">
+<meta name="twitter:description" content="How a commute widget turned into a small lesson in requirements.">
+<meta name="twitter:image" content="https://shubhamdmore.netlify.app/og-image.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,400&family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,500;1,7..72,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<script>/* Apply saved theme before first paint — prevents a flash. Default is light for every device (OS setting ignored). */
+(function(){try{var t=localStorage.getItem('theme')==='dark'?'dark':'light';document.documentElement.setAttribute('data-theme',t);}catch(e){}})();</script>
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/theme-toggle.css">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--f-body); font-size: 16px; line-height: 1.7; color: var(--text); background: var(--paper); -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+
+.nav { position: sticky; top: 0; z-index: 100; background: var(--nav-bg); backdrop-filter: saturate(140%) blur(10px); -webkit-backdrop-filter: saturate(140%) blur(10px); border-bottom: 1px solid var(--line); }
+.nav-inner { display: flex; justify-content: space-between; align-items: center; padding: 18px var(--pad-x); }
+.nav-logo { font-family: var(--f-display); font-size: 18px; font-weight: 500; color: var(--ink-deep); display: flex; align-items: center; gap: 10px; }
+.nav-logo .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--brand); }
+.nav-right { display: flex; align-items: center; gap: 20px; }
+.nav-back { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); transition: color .15s; }
+.nav-back:hover { color: var(--brand); }
+
+.article { max-width: 720px; margin: 0 auto; padding: 80px var(--pad-x) 120px; }
+
+.article-meta { display: flex; gap: 14px; flex-wrap: wrap; align-items: center; font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.1em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 24px; }
+.article-meta .dot-sep { width: 3px; height: 3px; border-radius: 50%; background: var(--line); }
+
+.article h1 { font-family: var(--f-display); font-size: clamp(36px, 6vw, 60px); font-weight: 400; line-height: 1.1; color: var(--ink-deep); letter-spacing: -0.02em; margin-bottom: 22px; }
+.article .subtitle { font-family: var(--f-display); font-size: clamp(20px, 2.5vw, 26px); font-weight: 400; line-height: 1.4; color: var(--brand); font-style: italic; margin-bottom: 32px; }
+.article .lede { height: 1px; background: var(--line); margin: 40px 0; }
+
+.article h2 { font-family: var(--f-display); font-size: 26px; font-weight: 500; color: var(--ink-deep); margin: 48px 0 18px; letter-spacing: -0.01em; }
+.article p { font-size: 17px; line-height: 1.75; color: var(--text); margin-bottom: 22px; }
+.article p em { color: var(--brand); font-style: italic; }
+.article p a { color: var(--brand); border-bottom: 1px solid var(--brand); }
+.article p strong { color: var(--ink-deep); font-weight: 600; }
+
+.article-foot { margin-top: 80px; padding-top: 32px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 24px; }
+.foot-author { display: flex; align-items: center; gap: 14px; }
+.foot-author .avatar { width: 44px; height: 44px; border-radius: 50%; background: var(--ink-deep); color: var(--paper); display: flex; align-items: center; justify-content: center; font-family: var(--f-display); font-size: 18px; }
+.foot-author .by { font-family: var(--f-mono); font-size: 10px; letter-spacing: 0.15em; text-transform: uppercase; color: var(--text-dim); margin-bottom: 2px; }
+.foot-author .name { font-family: var(--f-display); font-size: 18px; color: var(--ink-deep); }
+.foot-author .role { font-size: 13px; color: var(--text-dim); }
+.foot-cta { display: flex; gap: 12px; flex-wrap: wrap; }
+.foot-cta a { font-family: var(--f-mono); font-size: 11px; letter-spacing: 0.15em; text-transform: uppercase; padding: 12px 22px; border: 1px solid var(--brand); border-radius: 999px; color: var(--brand); transition: all .15s; }
+.foot-cta a:hover { background: var(--brand); color: var(--paper); }
+.foot-cta a.primary { background: var(--ink-deep); color: var(--paper); border-color: var(--ink-deep); }
+.foot-cta a.primary:hover { background: var(--brand); border-color: var(--brand); }
+
+@media (max-width: 600px) {
+  .article { padding: 50px var(--pad-x) 80px; }
+  .article h1 { font-size: 32px; }
+  .article .subtitle { font-size: 18px; }
+  .article p { font-size: 16px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <div class="nav-inner">
+    <a class="nav-logo" href="index.html"><span class="dot"></span>Shubham More</a>
+    <div class="nav-right">
+      <a class="nav-back" href="articles.html">← All articles</a>
+      <button class="theme-toggle" id="themeToggle" role="switch" aria-checked="false" aria-label="Switch to dark mode" title="Toggle dark mode" type="button">
+        <span class="tt-track">
+          <span class="tt-knob">
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          </span>
+        </span>
+      </button>
+    </div>
+  </div>
+</nav>
+
+<main><article class="article">
+  <div class="article-meta">
+    <span>29 December 2026</span>
+    <span class="dot-sep"></span>
+    <span>4 min read</span>
+    <span class="dot-sep"></span>
+    <span>Side quest · Requirements · Testing</span>
+  </div>
+  <h1>Is It Delayed? Define "Delayed".</h1>
+  <p class="subtitle">How a commute widget turned into a small lesson in requirements.</p>
+  <div class="lede"></div>
+  
+  <p>There's a particular kind of optimism in planning your morning around a train. Everything is timed, everything fits, and then you look at your phone and find the train is delayed. Or cancelled.</p>
+<p>My routine for finding out wasn't much better. Open Trainline. Enter the same journey again. Then open the TfL app to see how the Underground was doing. Two apps and a fair amount of tapping, all to answer one question: is this trip going to work?</p>
+<p>So over the Christmas break I gave myself a small side quest. It's now finished and on my Home Screen, showing live train times at a glance. I did not write a single line of code.</p>
+<h2>Half a journey isn't much use</h2>
+<p>The obvious answer was a widget. The TfL one I tried showed one line at a time, which is fine if your trip is one line. I use National Rail and the Underground on the same trip, so it could only ever tell me half the story.</p>
+<p>While I was looking for something better, I came across the "Create your own" option in Claude. I went in to find a widget and ended up making one. I built it in conversation with Claude Opus 5.6: I described what I wanted, looked at what came back, and said what wasn't right.</p>
+<p>In <a href="article-tool-skill.html">The Tool Isn't the Skill</a>, I argued that the harder part is knowing what question the tool is trying to answer. This turned out to be a very literal test of that. The building was done for me. What I had to bring was a clear idea of the end result.</p>
+<h2>The boring version first</h2>
+<p>Phase one was deliberately small: two line statuses, one for National Rail and one for the Underground. That was it. The clever part could wait for phase two. It's tempting to ask for everything at once, especially when asking is most of the effort. But if two statuses aren't right, more features won't help.</p>
+<p>And they weren't right. One night the widget said "Part closure" when the whole Underground was shut. The data held two statuses for the same line, and the widget was showing the wrong one.</p>
+<p>The awkward thing about a wrong status is that it looks exactly as tidy as a right one. I only noticed because I knew what the answer should have been.</p>
+<h2>So what counts as delayed?</h2>
+<p>Then came the question I'd assumed was the easy one. The widget should warn me when the trains are delayed. Fine. But is a train that's 5 minutes late really a disruption?</p>
+<p>Technically it's late. But if the widget raised the alarm every time, I'd soon learn to ignore it, and a warning you ignore is just decoration. So I decided it wasn't.</p>
+<p>The rule I settled on: <em>a warning only when 3 of the next 5 trains in my direction are cancelled or more than 15 minutes late, or when TfL itself reports a problem.</em> One bad train is a normal day. Three out of five is worth knowing about.</p>
+<p>It's one sentence, but everything else depends on it. Until it was written down, nobody could say whether the widget was working. Not me, and certainly not the tool.</p>
+<h2>The right answer in the right place</h2>
+<p>With the rule agreed, phase two could be the clever part. On working days, at commuting times, it's designed to use my location to show the next three trains: to work if I'm at home, and home if I'm at work. Anywhere else, it shows only the two statuses.</p>
+<p>You can try it here. Change the situation, and see what it decides to show and when it decides to worry.</p>
+
+<!-- COMMUTE WIDGET DEMO -->
+<section class="cw" aria-labelledby="cw-title">
+<style>
+  /* Site tokens, so the panel follows the site's own dark-mode switch. The outline is
+     mixed from two tokens because --line is the same colour as the card in light mode. */
+  .cw { --ink:var(--text); --soft:var(--text-dim); --olive:var(--brand); --card:var(--paper-warm); --edge:color-mix(in srgb, var(--brand) 32%, var(--paper-warm)); --on:var(--paper);
+    --serif:var(--f-display); --mono:var(--f-mono);
+    max-width:680px; margin:40px auto 48px; padding:24px; box-sizing:border-box; background:var(--card); color:var(--ink); border-radius:6px; font-family:var(--f-body); }
+  .cw *, .cw *::before { box-sizing:border-box; }
+  .cw .cw-kicker { font:12px/1.4 var(--mono); letter-spacing:.08em; text-transform:uppercase; color:var(--olive); margin:0 0 8px; }
+  .cw h3 { font-family:var(--serif); font-size:26px; line-height:1.2; font-weight:500; margin:0 0 20px; }
+  .cw-controls { display:grid; gap:14px; margin-bottom:24px; }
+  .cw fieldset { border:0; margin:0; padding:0; min-width:0; }
+  .cw legend { font:12px/1.4 var(--mono); color:var(--soft); padding:0; margin-bottom:6px; }
+  .cw-opts { display:flex; flex-wrap:wrap; gap:8px; }
+  .cw-opts label { position:relative; cursor:pointer; }
+  .cw-opts input { position:absolute; inset:0; opacity:0; margin:0; width:100%; height:100%; cursor:pointer; }
+  .cw-opts span { display:block; padding:10px 14px; font-size:15px; line-height:1.3; border:1px solid var(--edge); border-radius:4px; }
+  .cw-opts input:checked + span { background:var(--olive); border-color:var(--olive); color:var(--on); }
+  .cw-opts input:focus-visible + span { outline:2px solid var(--olive); outline-offset:2px; }
+
+  .cw-w { --g:#99EBAA; --wi:#04270F; --wg:#24472E; --ok:#005725; --bad:#A61B12;
+    width:100%; max-width:400px; min-height:188px; margin:0 auto; padding:20px; border-radius:28px; background:var(--g); color:var(--wi);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; display:flex; flex-direction:column; justify-content:space-between; gap:10px; transition:background-color .25s; }
+  .cw-w.is-alert { --g:#FFD489; --wi:#2E1B00; --wg:#553F1C; }
+  .cw-row { display:flex; align-items:center; justify-content:space-between; gap:10px; }
+  .cw-pair { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .cw-line { display:flex; align-items:center; gap:9px; min-width:0; }
+  .cw-line b, .cw-route b { display:block; font-weight:600; }
+  .cw-line b { font-size:14px; line-height:1.25; }
+  .cw-line small, .cw-stamp, .cw-train small { font-size:13px; line-height:1.3; color:var(--wg); }
+  .cw-line small { display:block; }
+  .cw-dot { flex:none; width:32px; height:32px; border-radius:50%; background:var(--ok); color:var(--g); display:grid; place-items:center; }
+  .cw-dot.bad { background:var(--bad); } .cw-dot.shut { background:var(--wg); }
+  .cw-dot svg { width:19px; height:19px; }
+  .cw-big .cw-dot { width:42px; height:42px; } .cw-big .cw-line b { font-size:18px; } .cw-big { display:grid; gap:12px; flex:1; }
+  .cw-route b { font-size:16px; line-height:1.3; }
+  .cw-stamp { display:block; font-variant-numeric:tabular-nums; }
+  .cw-refresh { flex:none; width:44px; height:44px; margin:-6px -10px -6px 0; border:0; border-radius:50%; background:none; color:var(--wg); cursor:pointer; display:grid; place-items:center; }
+  .cw-refresh:focus-visible { outline:2px solid var(--wi); }
+  .cw-refresh svg { width:21px; height:21px; }
+  .cw-trains { display:grid; grid-template-columns:repeat(3,1fr); gap:8px; }
+  .cw-train b { display:block; font-size:21px; line-height:1.2; font-weight:700; font-variant-numeric:tabular-nums; }
+  .cw-train small.bad { color:var(--bad); font-weight:600; }
+
+  .cw-why { margin:22px 0 0; padding-top:18px; border-top:1px solid var(--edge); }
+  .cw-why p { font-size:16px; line-height:1.55; margin:0 0 14px; }
+  .cw-five { display:grid; grid-template-columns:repeat(5,1fr); gap:6px; list-style:none; margin:0; padding:0; }
+  .cw-five li { font:12px/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; padding:8px 2px; border:1px solid var(--edge); border-radius:4px; text-align:center; }
+  .cw-five li b { display:block; font-weight:500; font-size:13px; }
+  .cw-five li.hit { background:#A61B12; border-color:#A61B12; color:#fff; }
+  .cw-why .cw-note { font:12px/1.5 var(--mono); color:var(--soft); margin:16px 0 0; }
+
+  @media (max-width:420px) { .cw { padding:20px 14px; } .cw-w { padding:18px 16px; } .cw-line b { font-size:13px; } .cw-line small { font-size:12px; } .cw-train small { font-size:12px; } .cw-five { gap:4px; } .cw-five li { font-size:11px; } }
+  @media (max-width:360px) { .cw-w { padding:16px 12px; } .cw-pair { gap:6px; } .cw-pair .cw-line { gap:6px; } .cw-pair .cw-dot { width:24px; height:24px; } .cw-pair .cw-dot svg { width:15px; height:15px; } .cw-pair .cw-line b { font-size:12px; } .cw-five { grid-template-columns:repeat(3,1fr); } }
+  @media (prefers-reduced-motion:no-preference) { .cw-refresh.spin svg { animation:cw-spin .5s ease-out; } @keyframes cw-spin { to { transform:rotate(360deg); } } }
+</style>
+
+<p class="cw-kicker">Interactive demo</p>
+<h3 id="cw-title">Change the situation, watch the widget</h3>
+
+<div class="cw-controls">
+  <fieldset><legend>Where am I?</legend><div class="cw-opts">
+    <label><input type="radio" name="cw-place" value="home" checked><span>Home</span></label>
+    <label><input type="radio" name="cw-place" value="work"><span>Work</span></label>
+    <label><input type="radio" name="cw-place" value="else"><span>Somewhere else</span></label></div></fieldset>
+  <fieldset><legend>What time is it?</legend><div class="cw-opts">
+    <label><input type="radio" name="cw-time" value="am" checked><span>Morning commute</span></label>
+    <label><input type="radio" name="cw-time" value="pm"><span>Evening commute</span></label>
+    <label><input type="radio" name="cw-time" value="night"><span>Late night</span></label></div></fieldset>
+  <fieldset><legend>How are the trains?</legend><div class="cw-opts">
+    <label><input type="radio" name="cw-day" value="good"><span>Running well</span></label>
+    <label><input type="radio" name="cw-day" value="normal" checked><span>A few hiccups</span></label>
+    <label><input type="radio" name="cw-day" value="bad"><span>A bad day</span></label></div></fieldset>
+</div>
+
+<div class="cw-w" id="cw-widget"></div>
+
+<div class="cw-why">
+  <p id="cw-reason" aria-live="polite"></p>
+  <ul class="cw-five" id="cw-five" aria-label="The next five trains"></ul>
+  <p class="cw-note">Example data. The real widget uses live information.</p>
+</div>
+
+<script>
+(() => {
+  const root = document.currentScript.closest('.cw'), $ = id => root.querySelector('#' + id);
+  // The rule: 3 of the next 5 trains cancelled, or over 15 minutes late, is a disruption
+  const LIMIT = 15, HITS = 3;
+  const DAYS = { good: [0, 0, 2, 0, 0], normal: [0, 8, 'X', 0, 4], bad: ['X', 22, 'X', 18, 6] };
+  const START = { am: 8 * 60 + 5, pm: 17 * 60 + 5, night: 60 + 15 };
+  const clock = m => Math.floor(m / 60) + ':' + String(m % 60).padStart(2, '0');
+  const svg = d => `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">${d}</svg>`;
+  const ICON = { ok: svg('<path d="M5 12.5l4.5 4.5L19 7.5"/>'), bad: svg('<path d="M12 4L2.8 20h18.4zM12 10v4M12 17v.01"/>'), shut: svg('<path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5z"/>'), again: svg('<path d="M20 5v5h-5M19.5 10A8 8 0 1 0 20 14"/>') };
+  const isHit = t => t === 'X' || t > LIMIT;
+  const words = t => t === 'X' ? 'Cancelled' : t ? t + ' min late' : 'On time';
+  const line = (name, word, kind) => `<div class="cw-line"><span class="cw-dot ${kind}">${ICON[kind]}</span><span><b>${name}</b><small>${word}</small></span></div>`;
+  const refresh = `<button class="cw-refresh" type="button" aria-label="Refresh">${ICON.again}</button>`;
+  let since = Date.now();
+
+  const age = () => { const s = Math.floor((Date.now() - since) / 1000); return s < 60 ? s + ' sec' : Math.floor(s / 60) + ' min'; };
+  const tick = () => { const el = root.querySelector('[data-age]'); if (el) el.textContent = age(); };
+
+  function draw() {
+    const get = n => root.querySelector(`input[name="cw-${n}"]:checked`).value, place = get('place'), time = get('time'), day = DAYS[get('day')];
+    const now = START[time], trains = day.map((late, i) => ({ at: now + 5 + i * 10, late })), hits = day.filter(isHit).length, alert = hits >= HITS;
+    const night = time === 'night', route = time === 'am' && place === 'home' ? 'Home to Work' : time === 'pm' && place === 'work' ? 'Work to Home' : '';
+    const off = day.filter(t => t === 'X').length, railWord = alert ? (route ? (off * 2 >= hits ? 'Cancellations' : 'Long delays') : `${hits} of 5 trains late or cancelled`) : 'Good service';
+    const rail = line('National Rail', railWord, alert ? 'bad' : 'ok'), tube = line('Underground', night ? 'Service closed' : 'Good service', night ? 'shut' : 'ok');
+    const w = $('cw-widget');
+    w.classList.toggle('is-alert', alert);
+    w.innerHTML = route
+      ? `<div class="cw-pair">${rail}${tube}</div><div class="cw-row"><div class="cw-route"><b>${route}</b><span class="cw-stamp">Updated ${clock(now)}</span></div>${refresh}</div>
+         <div class="cw-trains">${trains.slice(0, 3).map(t => `<div class="cw-train"><b>${clock(t.at)}</b><small class="${isHit(t.late) ? 'bad' : ''}">${words(t.late)}</small></div>`).join('')}</div>`
+      : `<div class="cw-row" style="align-items:flex-start"><div class="cw-big">${rail}${tube}</div>${refresh}</div><span class="cw-stamp">Updated ${clock(now)} · Age <span data-age>${age()}</span></span>`;
+
+    const view = route ? `It's commuting time and I'm at ${place}, so it shows my next three trains.`
+      : night ? 'It\'s late, so it only shows how the lines are running. The moon means closed for the night, which isn\'t a disruption.'
+      : place === 'else' ? 'I\'m not on my usual route, so it only shows how the lines are running.'
+      : `I'm at ${place} in the ${time === 'am' ? 'morning' : 'evening'}, so there's no trip to make. It only shows how the lines are running.`;
+    const rule = alert ? ` It's amber because ${hits} of the next 5 trains are cancelled or over ${LIMIT} minutes late.`
+      : hits ? ` It stays green, because ${hits} bad train out of 5 is just a normal day.` : ' Everything is running well, so it stays green.';
+    $('cw-reason').textContent = view + rule;
+    $('cw-five').innerHTML = trains.map(t => `<li class="${isHit(t.late) ? 'hit' : ''}"><b>${clock(t.at)}</b>${words(t.late)}</li>`).join('');
+  }
+
+  root.addEventListener('change', () => { since = Date.now(); draw(); });
+  root.addEventListener('click', e => {
+    if (!e.target.closest('.cw-refresh')) return;
+    since = Date.now(); draw();
+    const b = root.querySelector('.cw-refresh'); b.classList.add('spin'); b.focus({ preventScroll: true });
+  });
+  setInterval(tick, 1000);
+  draw();
+})();
+</script>
+</section>
+<!-- END OF COMMUTE WIDGET DEMO -->
+
+<h2>Saying no, and checking the rest</h2>
+<p>I also considered adding more icons. I looked at a mock-up and left them out, because they added nothing. It's oddly hard to turn down something that has already been drawn for you, but a widget gets a glance, not a read.</p>
+<p>Then came the testing. Claude ran the checks for each place, time of day and type of delay, using example trains. My part was to review the previews and question anything that looked wrong.</p>
+<p>One fault found along the way: a train marked as delayed, with no new time given, was first shown as if nothing was wrong. The railway knew it had a problem, and my widget was politely keeping it to itself. That was fixed.</p>
+<h2>What this taught me</h2>
+<p>None of the method was new. Start small, agree the rules, test, improve. The vision got better with each round of feedback, mostly because it's much easier to say what you want once there's something in front of you to disagree with.</p>
+<p>The tool did the building. What it couldn't do was decide what "delayed" meant to me. That was never its question to answer.</p>
+<p>It won't stop the delays. But at least I'll know before I put my shoes on.</p>
+  
+  <div class="article-foot">
+    <div class="foot-author">
+      <div class="avatar">SM</div>
+      <div>
+        <div class="by">Written by</div>
+        <div class="name">Shubham More</div>
+        <div class="role">Process Support Manager · Programme Controls &amp; Governance</div>
+      </div>
+    </div>
+    <div class="foot-cta">
+      <a href="articles.html">← More articles</a>
+      <a href="index.html" class="primary">Back to portfolio</a>
+    </div>
+  </div>
+</article></main>
+
+<script src="js/theme.js"></script>
+</body>
+</html>
